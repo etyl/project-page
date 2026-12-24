@@ -74,6 +74,13 @@ def test_video_static_file() -> None:
     assert "<figcaption>A demo clip.</figcaption>" in html
 
 
+def test_video_background_option() -> None:
+    _, blocks = protect_media("```{video} v.mp4\n:width: 80%\n:background: white\n```\n")
+    assert 'style="width:80%;background:white"' in blocks[0]
+    _, blocks = protect_media("```{video} v.mp4\n```\n")
+    assert "style=" not in blocks[0]
+
+
 def test_video_static_file_stays_video() -> None:
     _, blocks = protect_media("```{video} static/v.mp4\n```\n")
     assert "<video" in blocks[0] and "<iframe" not in blocks[0]

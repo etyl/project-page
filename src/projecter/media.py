@@ -13,6 +13,7 @@ A block looks like a fenced MyST directive::
     ```{video} static/videos/demo.mp4
     :poster: static/images/thumb.png
     :width: 80%
+    :background: white
     :autoplay:
     :loop:
     :muted:
@@ -162,8 +163,9 @@ def _video_html(src: str, options: dict[str, str], flags: set[str], caption: str
         return _youtube_html(video_id, src, options, flags, caption)
     src = html.escape(src, quote=True)
     attrs = ["controls", 'class="media-video"']
-    if "width" in options:
-        attrs.append(f'style="width:{html.escape(options["width"], quote=True)}"')
+    style = ";".join(f"{k}:{options[k]}" for k in ("width", "background") if k in options)
+    if style:
+        attrs.append(f'style="{html.escape(style, quote=True)}"')
     if "poster" in options:
         attrs.append(f'poster="{html.escape(options["poster"], quote=True)}"')
     for flag in _VIDEO_FLAGS & flags:

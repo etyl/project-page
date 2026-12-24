@@ -61,7 +61,7 @@ files in [src/projecter/templates/](src/projecter/templates/)):
 
 | Name | File | Look |
 | --- | --- | --- |
-| `ml-page` (default) | `page.html.jinja` | Modern academic project page (Bulma, Inter, gradient hero) |
+| `ml-page` (default) | `page.html.jinja` | Modern academic project page (Bulma, Inter) |
 | `ml-blog` | `latex.html.jinja` | Classic LaTeX article style — Computer Modern type, single column, numbered sections, justified text |
 
 The `template:` value may also be a raw template filename. Both templates
@@ -158,7 +158,9 @@ AI-generated podcast (paper introduction).
 
 Both get `controls` and a sensible MIME type inferred from the file extension.
 For `{video}`, `:width:`/`:poster:` take values and `:autoplay:`/`:loop:`/
-`:muted:`/`:playsinline:` are flags. `:label:` sets the `<figure>` id and the
+`:muted:`/`:playsinline:` are flags. `:background:` sets the player's background
+(any CSS colour, black by default), e.g. `white` for a video on a white backdrop.
+`:label:` sets the `<figure>` id and the
 caption is the trailing text. See [media.py](src/projecter/media.py).
 
 `{video}` also accepts a **YouTube URL** (`watch?v=`, `youtu.be/`, `embed/` or
